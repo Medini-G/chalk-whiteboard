@@ -175,6 +175,15 @@ channel.onmessage = (event) => {
       saveToStorage();
       redrawAll();
       break;
+       case 'redo':
+      strokes.push(msg.stroke);
+      redoStack = redoStack.filter((s) => s.id !== msg.stroke.id);
+      saveToStorage();
+      redrawAll();
+      break;
+    case 'redo-clear':
+      redoStack = [];
+      break;
     case 'clear':
       strokes = [];
       saveToStorage();

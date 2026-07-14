@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalk — Local-First Whiteboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✎</span>
+      <h1>Chalk<span class="brand-sub">board</span></h1>
+    </div>
+
+    <div class="presence" id="presence">
+      <span class="presence-label">tabs open</span>
+      <div class="presence-dots" id="presenceDots"></div>
+    </div>
+  </header>
+
+  <main class="board-wrap">
+    <canvas id="board"></canvas>
+    <p class="hint" id="hint">Open this page in another tab — drawings sync instantly, no server involved.</p>
+  </main>
+
+  <footer class="tray">
+    <div class="tray-group" id="colorGroup">
+      <button class="chalk" data-color="#fefaf0" style="--c:#fefaf0" aria-label="white chalk"></button>
+      <button class="chalk" data-color="#ff8a7a" style="--c:#ff8a7a" aria-label="coral chalk"></button>
+      <button class="chalk" data-color="#8ad1ff" style="--c:#8ad1ff" aria-label="blue chalk"></button>
+      <button class="chalk" data-color="#c9f27a" style="--c:#c9f27a" aria-label="green chalk"></button>
+      <button class="chalk" data-color="#ffd66b" style="--c:#ffd66b" aria-label="yellow chalk"></button>
+    </div>
+
+    <div class="tray-group">
+      <label class="size-label" for="size">Size</label>
+      <input type="range" id="size" min="2" max="28" value="6">
+    </div>
+
+    <div class="tray-group">
+      <button class="tool-btn" id="eraserBtn" title="Eraser">🧽 Eraser</button>
+      <button class="tool-btn" id="undoBtn" title="Undo last stroke">↶ Undo</button>
+      <button class="tool-btn danger" id="clearBtn" title="Clear board for everyone">✕ Clear all</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
